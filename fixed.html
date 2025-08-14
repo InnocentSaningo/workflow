@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Fixed Pricing Cards</title>
+    <style>
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 16px;
+        max-width: 300px;
+        background-color: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        margin: auto;
+      }
+
+      .card h2 {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+      }
+
+      .card h3 {
+        font-size: 1.2rem;
+        color: #4caf50;
+        margin-bottom: 12px;
+      }
+
+      .card ul {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 16px;
+      }
+
+      .card li {
+        margin: 6px 0;
+      }
+
+      .card button {
+        padding: 10px 16px;
+        border: none;
+        background-color: #4caf50;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .card button:hover {
+        background-color: #45a049;
+      }
+
+      @media (max-width: 500px) {
+        .card {
+          width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cards-container"></div>
+
+    <script>
+      function createCard(title, price, features) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+                <h2>${title}</h2>
+                <h3>${price} per month</h3>
+                <ul>
+                    ${features.map((feature) => `<li>${feature}</li>`).join("")}
+                </ul>
+                <button>Select Plan</button>
+            `;
+
+        card.querySelector("button").addEventListener("click", () => {
+          alert(`You selected the ${title}!`);
+        });
+
+        return card;
+      }
+
+      const container = document.getElementById("cards-container");
+      container.appendChild(
+        createCard("Basic Plan", "$9.99", [
+          "1 User",
+          "5GB Storage",
+          "Email Support",
+        ])
+      );
+      container.appendChild(
+        createCard("Pro Plan", "$19.99", [
+          "5 Users",
+          "50GB Storage",
+          "Priority Support",
+        ])
+      );
+    </script>
+  </body>
+</html>
